@@ -1,0 +1,299 @@
+/* Grundkod gäller för alla sidor) */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.4;
+  background: #fff;
+  color: #111;
+}
+
+/* centrerar innehållet på sidan */
+body.page {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* HEADER + MENY (gäller alla sidor) */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.logo {
+  width: 70px;
+  height: auto;
+}
+
+.menu {
+  display: flex;
+  gap: 18px;
+  background: #b34545;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+
+.menu a {
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* LAYOUT (main + sidebar) - INDEX + KONTAKT */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 16px;
+  align-items: start;
+}
+
+.main { min-width: 0; }
+.sidebar { min-width: 0; }
+
+/* Sidebar annonser */
+.sidebar .ad {
+  display: block;
+  margin-bottom: 16px;
+  border: 1px solid #ccc;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ad-box { position: relative; }
+
+.ad-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ad-text {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+/* INDEX: LISTA MED BILAR (kort) */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  gap: 16px;
+  border: 1px solid #ccc;
+  padding: 14px;
+  background: #fff;
+}
+
+.card-img {
+  width: 160px;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-text h3 {
+  margin: 0 0 6px;
+}
+
+.card-text p {
+  margin: 4px 0;
+}
+
+.maplink {
+  display: inline-block;
+  margin-top: 6px;
+}
+
+/* OBJEKT-SIDAN (bil-detaljsida) */
+
+/* Huvudcontainer för objekt-sidan */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* varje bil-block */
+.car {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  border: 1px solid #eee;
+  padding: 14px;
+  background: #fff;
+}
+
+/* bildkolumn */
+.car_media { flex: 1; min-width: 0; }
+
+.car_media img {
+  width: 100%;
+  height: auto;          
+  max-height: 520px;     /* mjuk begränsning så den inte blir stor */
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+}
+
+/* infokolumn */
+.car_info {
+  flex: 0 0 320px;
+  max-width: 360px;
+  border-left: 1px solid #e6e6e6;
+  padding-left: 24px;
+}
+
+.car_info h1, .car_info h2, .car_info h3 {
+  margin-top: 0;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* Om du har extra text/description under */
+.object-description {
+  border-top: 1px solid #ccc;
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+/* (om du använder små kort längre ner på objekt-sidan) */
+.car-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.car-card {
+  width: 200px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  background: #fff;
+}
+
+.car-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.car-card a {
+  text-decoration: none;
+  color: #000;
+}
+
+/* KONTAKT-SIDAN */
+.map-box iframe {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.filter-box {
+  padding: 10px;
+  background: #f6f0e6;
+  border: 1px solid #e5d8c6;
+  margin-bottom: 16px;
+}
+
+/* Tabell för öppettider */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #aaa;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #f2f2f2;
+}
+
+/* Kontaktformulär */
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+form button {
+  background-color: #b44545;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #933737;
+}
+
+/* RESPONSIVT (mobil) */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar { order: 2; }
+}
+
+@media (max-width: 800px) {
+  .card {
+    flex-direction: column;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 180px;
+  }
+
+  .car {
+    flex-direction: column;
+  }
+
+  .car_info {
+    border-left: 0;
+    padding-left: 0;
+    max-width: none;
+    flex: 1;
+  }
+
+  .car_media img {
+    max-height: none;
+  }
+}
